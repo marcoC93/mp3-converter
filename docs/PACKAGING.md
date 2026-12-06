@@ -126,7 +126,8 @@ I certificati di firma andrebbero forniti come segreti della CI, mai nel reposit
 | Convertitore per altre piattaforme | non compilato (richiede le rispettive macchine) |
 | Configurazione electron-builder (Windows) | validata con un pacchetto `--dir` di sola prova (poi eliminato): struttura `resources/` corretta, app avviata in modalità production, convertitore compilato trovato |
 | Motore multimediale | PyAV incluso nel convertitore: nessun binario FFmpeg esterno necessario |
-| Installer (NSIS, portable, DMG, AppImage, deb) | **non generati** |
+| Installer NSIS e portable Windows x64 | **generati** (`out/make/`, 237 MB e 221 MB, non firmati): contenuto verificato (convertitore, librerie FFmpeg, licenze e sorgente GPL), portable avviata in modalità production, conversione reale con il convertitore estratto dall'installer. Installazione completa su sistema pulito ancora da provare |
+| Installer DMG, AppImage, deb | non generati (richiedono le rispettive macchine) |
 | Avvio su sistema pulito | non verificato |
 | Firma e notarizzazione | non configurate |
 | Licenze (win32-x64) | convertitore distribuito sotto **GPL-3.0-or-later**: `npm run third-party` eseguito, 21 componenti verificati con SHA-256, testi integrali e sorgente corrispondente inclusi; `prepare-resources` superato |

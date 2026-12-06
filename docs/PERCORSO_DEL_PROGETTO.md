@@ -434,6 +434,15 @@ Due sorprese, gestite senza scorciatoie:
   scaricare il file con il browser e ne verifica comunque l'hash.
 > 💡 Lezione: un controllo d'integrità che fallisce è un'informazione, non un ostacolo da zittire.
 
+### Il primo installer: una diagnosi sbagliata, poi quella giusta
+
+`npm run make:win` si fermava con `AssignProcessToJobObject: (6) Handle non valido`. La prima ipotesi, che fosse
+colpa del terminale da cui veniva lanciato, era **sbagliata**: lo stesso errore si presentava da un Prompt dei comandi
+esterno. La causa vera è che sul PC aziendale il `7za.exe` non firmato, scaricato da electron-builder, non può essere
+avviato. Invece di provare ad aggirare il blocco abbiamo usato il 7-Zip ufficiale già installato in `Program Files`,
+tramite un'opzione documentata di electron-builder (`ELECTRON_BUILDER_7ZIP_PATH`).
+> 💡 Lezione: un'ipotesi va verificata prima di trattarla come una conclusione, e scritta come ipotesi finché non lo è.
+
 ---
 
 ## Passo 13 — Cosa NON è stato fatto (e perché lo diciamo)

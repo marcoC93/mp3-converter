@@ -18,7 +18,21 @@
  * d'ambiente (mai certificati nel repository): vedi docs/CODE_SIGNING.md.
  */
 
+const fs = require('node:fs');
+const path = require('node:path');
+
 const signingRequested = process.env.VIDEO2MP3_SIGN === '1';
+
+// 7-Zip: electron-builder scarica un proprio 7za.exe (non firmato) per creare gli
+// installer Windows. Su PC aziendali con criteri di sicurezza restrittivi quel file
+// può non essere eseguibile ("AssignProcessToJobObject" / "Nessun processo associato
+// all'oggetto"). Se è installato il 7-Zip ufficiale in Program Files lo usiamo tramite
+// l'opzione documentata ELECTRON_BUILDER_7ZIP_PATH. Per forzare il 7za scaricato:
+// VIDEO2MP3_USE_BUNDLED_7ZIP=1.
+if (process.platform === 'win32' && !process.env.ELECTRON_BUILDER_7ZIP_PATH && process.env.VIDEO2MP3_USE_BUNDLED_7ZIP !== '1') {
+  const system7z = path.join(process.env.ProgramFiles || 'C:\\Program Files', '7-Zip', '7z.exe');
+  if (fs.existsSync(system7z)) process.env.ELECTRON_BUILDER_7ZIP_PATH = system7z;
+}
 
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
